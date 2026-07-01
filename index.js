@@ -32,7 +32,9 @@ app.use(cors({
 }))
 let userRoute = require("./routes/userRoute");
 // let orderRoute = require("./routes/orderRoute");
+let productRoute = require("./routes/productRoute");
 
+app.use("/api/products/", productRoute);
 app.use("/api/users/", userRoute);
 // app.use("/api/orders/", orderRoute);
 
