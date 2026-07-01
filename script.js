@@ -380,7 +380,7 @@
 // 12
 // 123
 // 1234
-// 12345 
+// 12345
 
 // for (let i = 1; i <= 5; i++) {
 //     for (let j = 1; j <= 6 - i; j++) {
@@ -459,7 +459,7 @@
 //     document.write("<br>");
 // };
 
-// &nbsp; is used to apply space 
+// &nbsp; is used to apply space
 
 // * * * * *
 // *       *
@@ -470,30 +470,260 @@
 
 // X ,L ,M,N,V,I,Y,T,E,W,A
 
-for (let i = 1; i <= 5; i++) {
-    for (let j = 1; j <= 5; j++) {
-        // document.write("(" + i + "," + j + ")")
-        document.write(`(${i},${j})`)
+// for (let i = 1; i <= 10; i++) {
+//     for (let j = 1; j <= 10; j++) {
+//         // document.write("(" + i + "," + j + ")")
+//         document.write(`(${i},${j})`)
+//     }
+//     document.write("<br>");
+// };
+// for (let i = 1; i <= 10; i++) {
+//     for (let j = 1; j <= 10; j++) {
+//         if (  j == 1 || j == 10 || (i==j && i<=5) || (i+j ==11 && i<=5)) {
+//             document.write(" * ")
+//         } else {
+//             document.write("&nbsp;&nbsp; ")
+//         }
+//     }
+//     document.write("<br>");
+// };
+
+
+// 1
+// 23
+// 456
+// 78910
+// 1112131415 --. this are diffrent numbers like 11,12,13,14,15
+// let k =0;
+// for (let i = 1; i <= 5; i++) {
+//     for (let j = 1; j <= i; j++) {
+//         k++
+//         document.write(k)
+//     }
+//     document.write("<br>");
+// };
+// 1
+// 2
+
+// 1
+// 1122
+// 111222333
+// 1111222233334444
+// 1111122222333334444455555
+
+// for (let i = 1; i <= 5; i++) {
+//     for (let j = 1; j <= i; j++) {
+//         for (let k = 1; k <= i; k++) {
+//             document.write(j)
+//         }
+//     }
+//     document.write("<br>");
+// };
+
+// while loop
+// let i = 1;
+// while (i <= 10) {
+//     console.log(i);
+//     i++
+// }
+
+
+// 1-100
+// 1-100 even //
+// 1
+// 12
+// 123
+// 1234
+// 12345
+
+// let i = 1;
+// while (i <= 5) {
+//     let j = 1;
+//     while (j <=i) {
+//         document.write(j)
+//         j++
+//     }
+//     document.write("<br>")
+//     i++
+// }
+
+// let j = 10;
+// while (j) {
+//     document.write(j)
+//     j--
+// }
+
+// let num = 78654 // = count the digit = 5
+// let count = 0;
+// while (num) {
+//     num = Math.floor(num / 10)
+//     count++
+//     console.log(num)
+// }
+// console.log(count);
+
+// let num = 12345 // = 54321
+// let rev = 0;
+// while (num) {
+//     let temp = num % 10  //1
+//     rev = rev * 10 + temp //54321
+//     num = Math.floor(num / 10)
+// }
+// console.log(rev);
+
+
+// console.log(num % 10)
+// console.log(Math.floor(44.5)) //convert floating into integer
+// console.log(Number.parseInt(44.5)) //convert floating into integer
+// console.log(Math.min(33, 44, 55, 66))
+// console.log(Math.max(33, 44, 55, 66))
+// document.write(Math.pow(num, 2))
+// console.log(Math.sqrt(81))
+// console.log(Math.round(9.5))
+// console.log(Math.random())
+// console.log(isNaN(8))
+// let ar = "sdfdvsdf"
+// console.log(Array.isArray(ar))
+
+
+// do while
+
+// let i = 0;
+// do {
+//     console.log(i);
+//     i++;
+// } while (i >= 10)
+
+// functions
+// function is reusable block of code 
+
+// function functionname() {
+//     //  code 
+//     console.log("function called")
+// }
+
+// // to call the function ,use its name  with parenthisis
+// functionname()
+
+// write a function to print the message 
+function messageclg() {
+    console.log("this is your message")
+}
+function messagedoc() {
+    document.write("this is your message")
+}
+function messagealt() {
+    alert("this is your message")
+}
+messageclg();
+messagedoc();
+// messagealt()
+
+// alert("this is your alert message")
+
+
+function message() {
+    return "this is your message";
+    console.log("after return")//this will not execute .
+    //    the code written after the return keyword is not execute,because function is end calling after return
+}
+
+let a = message();//"this is your message";
+document.write(a)
+console.log(a)
+console.log("hello check this output" + message())
+console.log(message())
+document.write(message())
+// alert(message())
+
+// function fun(){
+//     console.log('hello world');
+// }
+// console.log(fun())//if the function is not returning something then the function is return undefined
+// a=0 ,b=0 is default parameter
+function sum(a = 0, b = 0) {//a,b = parameters
+    console.log(a, b, a + b)
+}
+sum(3, 9);
+sum(37, 39); //33 , 39 arguments 
+sum(23);
+
+function greating(name = "user", time = "morning") {
+    console.log("hello " + name + " good " + time)
+}
+greating("naman", "morning")
+greating("raman", "evening")
+greating("raj", "afternoon")
+greating()
+
+
+// prime number 
+// 7 ,5,3,2,13,11,17,19,23,31,41,43 ,47
+let num = 47;
+let result = ""
+for (let i = 2; i < num; i++) {
+    if (num % i == 0) {
+        result = "not prime";
+        break;
+    } else {
+        result = "prime"
     }
-    document.write("<br>");
-};
-for (let i = 1; i <= 5; i++) {
-    for (let j = 1; j <= 5; j++) {
-        if (i == 1 || i == 5 || j == 1 || j == 5) {
-            document.write("*")
+}
+console.log(result)
+
+// checkprime
+function checkprime(a) {
+    let num = a;
+    let result = ""
+    for (let i = 2; i < num; i++) {
+        if (num % i == 0) {
+            result = "not prime";
+            break;
         } else {
-            document.write("&nbsp;&nbsp;")
+            result = "prime"
         }
     }
-    document.write("<br>");
-};
-for (let i = 1; i <= 5; i++) {
-    for (let j = 1; j <= 5; j++) {
-        if (i == j || i + j == 6) {
-            document.write("*")
-        } else {
-            document.write("&nbsp;&nbsp;")
+    console.log(a + " is " + result)
+}
+checkprime(19)
+// find all the prime number btw 1 to 100;
+
+// for (let j = 2; j <= 100; j++) {
+//     let num = j;
+//     let result = "";
+
+//     for (let i = 2; i < num; i++) {
+//         if (num % i == 0) {
+//             result = "not prime";
+//             break;
+//         } else {
+//             result = "prime"
+//         }
+//     }
+//     if (result == "prime" ||  j==2) {
+//         console.log(j)
+//     }
+// }
+
+function findallprime(a, b) {
+    for (let j = a; j <= b; j++) {
+        let num = j;
+        let result = "";
+
+        for (let i = 2; i < num; i++) {
+            if (num % i == 0) {
+                result = "not prime";
+                break;
+            } else {
+                result = "prime"
+            }
+        }
+        if (result == "prime" || j == 2) {
+            console.log(j)
         }
     }
-    document.write("<br>");
-};
+}
+
+findallprime(10, 20)
+
+// find the sum of the given range (1,100) = 5050
