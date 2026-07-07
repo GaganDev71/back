@@ -18,6 +18,7 @@ let register = async (req, res) => {
         }
         let user = await User.findOne({ email });
         if (user) {
+            console.log("user alreadty")
             return res.status(400).json({ success: false, message: "user already exists" })
         }
 
@@ -49,7 +50,7 @@ let login = async (req, res) => {
         }
         let token = await jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: "24h" })
 
-        res.cookie("token", token, { expires: new Date(Date.now() + 1 * 3600000) }).status(200).json({ success: true, message: "User Login Successfully" })
+        res.cookie("token", token, { expires: new Date(Date.now() + 1 * 3600000) }).status(200).json({ success: true, data: { userName: user.userName }, message: "User Login Successfully" })
 
     } catch (error) {
         res.status(400).json({ success: false, message: error.message })
@@ -62,31 +63,28 @@ let getprofile = async (req, res) => {
         if (!user) {
             res.status(400).json({ success: false, message: "user not found" })
         }
-        res.status(200).json({ sucess: true, data: user, message: "profile get successfully" })
+        res.status(200).json({ success: true, data: user, message: "profile get successfully" })
     } catch (error) {
         res.status(400).json({ success: false, message: error.message })
     }
 }
 let logout = (req, res) => {
-    res.cookie("token", null, { expiresIn: "1h" }).json({ success: true, message: "Logout successfully" })
+    res.cookie("token", null, { expiresIn: "0" }).json({ success: true, data: null, message: "Logout successfully" })
 }
 let updateProfile = async (req, res) => {
     try {
         let userId = req.user;
-        let { url } = await cloudinary.uploader.upload(req.file.path)
 
-        if (url) {
-            fs.unlinkSync(req.file.path)
-        }
         let { age, photoUrl, gender, address, phoneNumber } = req.body;
         let user = await User.findById(userId);
+        console.log(photoUrl)
         if (!user) {
             return res.status(400).json({ sucess: false, message: "user not found" })
         }
 
-        let updateuser = await User.updateOne({ "_id": userId }, { "$set": { age, photoUrl: url, gender, address, phoneNumber } });
+        let updateuser = await User.updateOne({ "_id": userId }, { "$set": { age, photoUrl, gender, address, phoneNumber } }, { new: true });
 
-        res.status(200).json({ success: true, message: "User Update Sucessfully", data: "updateuser" })
+        res.status(200).json({ success: true, message: "User Update Sucessfully", data: user })
     } catch (error) {
         res.status(400).json({ success: false, message: error.message })
     }

@@ -41,6 +41,12 @@ let userSchema = new mongoose.Schema({
         type: String,
         enum: ["Male", "Female", "Other"]
     }
+    ,
+    role: {
+        type: String,
+        default: "user",
+        enum: ["user", "admin", "plususer"]
+    }
 }, { timestamps: true });
 
 let userModel = mongoose.model("users", userSchema);

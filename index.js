@@ -8,18 +8,17 @@ let dotenv = require("dotenv").config()
 let DB = require("./config/db")
 DB();
 
-
 const cloudinary = require('cloudinary').v2;
 
- cloudinary.config({
+cloudinary.config({
     cloud_name: process.env.CLOUDNARY_CLOUDNAME,
     api_key: process.env.CLOUDNARY_APIKEY,
     api_secret: process.env.CLOUDNARY_APISECRET,
-     secure_distribution: 'mydomain.com',
-  upload_prefix: 'https://api-eu.cloudinary.com'
+    secure_distribution: 'mydomain.com',
+    upload_prefix: 'https://api-eu.cloudinary.com'
 })
- 
-module.exports = {cloudinary}
+
+module.exports = { cloudinary }
 
 // cloudinary.uploader.upload(path.join(__dirname,"image.png"))
 // .then(result=>console.log(result)).catch((er)=>{console.log(er)});
@@ -30,6 +29,12 @@ app.use(cors({
     "origin": ["http://localhost:5173"],
     credentials: true
 }))
+
+let frontendDistPath = path.join(__dirname, "../my-project/dist");
+let frontendIndexPath = path.resolve(__dirname, "../my-project/dist/index.html");
+
+
+
 let userRoute = require("./routes/userRoute");
 // let orderRoute = require("./routes/orderRoute");
 let productRoute = require("./routes/productRoute");
@@ -38,11 +43,16 @@ app.use("/api/products/", productRoute);
 app.use("/api/users/", userRoute);
 // app.use("/api/orders/", orderRoute);
 
+app.use(express.static(frontendDistPath));
+// app.get("*", (req,res)=>{
+//     res.sendFile(frontendIndexPath)
+// })
 app.use((err, req, res, next) => {
     if (err) {
         console.log("err", err)
         res.status(400).json({ success: false, message: err.message })
     }
 })
+ 
 
 app.listen(process.env.PORT, (err) => { console.log(err || "server run on port 4000") });
