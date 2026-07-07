@@ -1,0 +1,720 @@
+/* /*
+
+.card {
+    width: 300px;
+    height: auto;
+    background: blueviolet;
+    border: 1px ridge green;
+    dashed,solid,dotted,double,groove,ridge
+    outline: 1px solid black;
+    outline-offset: 3px;
+     gap between border and outline 
+    border-radius: 10px 20px 30px 40px;
+     top right  bottom left
+    border-radius: 10px 0px;
+     top-bottom left-right 
+    border-radius: 10px 0px 100px;
+     top left-right  bottom
+    border-radius: 4px;
+     all four sides 
+    padding: 100px;
+     all four sides 
+    padding: 10px 20px;
+     top-bottom left-right 
+    padding: 10px 20px 0px;
+    top left-right  bottom 
+    padding: 10px 20px 30px 40px;
+    top right  bottom left 
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    padding-top: 10px;
+     margin 
+    margin: 100px;
+     all four sides 
+    margin: 10px 20px;
+     top-bottom left-right 
+    margin: 10px 20px 0px;
+    top left-right  bottom 
+    margin: 10px 20px 30px 40px;
+    top right  bottom left 
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    margin-top: 10px;
+}
+
+.card img {
+    width: 100px;
+    border-radius: 10px;
+}
+
+.realcard {
+    width: 200px;
+    height: 200px;
+    border: 1px solid blue;
+    background: green;
+    color: white;
+    padding: 14px;
+    margin: 20px;
+    border-radius: 8px;
+}
+
+.realcard img {
+    width: 100px;
+    border-radius: 10px;
+}
+.realcard h3{
+    margin-bottom: 10px;
+}
+.realcard p{
+    margin-bottom: 10px;
+}
+
+ box model
+border ,
+border-radius
+outline
+padding
+margin 
+
+
+
+.card {
+    width: 200px;
+    min-height: fit-content;
+    border: 1px solid blue;
+    border-radius: 8px;
+    padding: 18px;
+    background-color: grey;
+    color: white;
+}
+
+.card img {
+    width: 50%;
+    height: auto;
+}
+
+
+display :- inline , block , inline-block , flex ,grid 
+span {
+    color: red;
+    background: yellow;
+    display: inline-block;
+    width:50px;
+    height: 80px; 
+}
+
+p {
+    background: blue;
+}
+
+inline :- it make the element to inline which is take only the need width 
+block:- it take whole width and always starts with new line
+inline-block :- it follow inline and block both the behaviours
+flex  :- flex is always apply to parent element to make their child flexible , we have 
+.main {
+    width: 100%;
+    min-height: 500px;
+    padding: 10px;
+    border: 1px solid black;
+    background-color: aqua;
+    display: flex;
+    default value (depend on tag /inline/block 
+    flex-direction: row;
+    default value is row 
+    justify-content: center;
+    /*horizontally :- start , end , center , space-between , space-evenly, space-around 
+    align-items: stretch;
+    it align vertically : -start ,end ,center , strech
+    column-gap: 10px;
+    column-rap is used to provide some space btw two columns 
+    row-gap: 60px;
+    row-rap is used to provide some space btw two rows 
+    flex-wrap: wrap;
+    flex-wrap is used to wrapup the elements which is not fitted in first row and transfer into next row 
+}
+
+.next {
+    width: 510px;
+    height: 500px;
+    border: 1px dotted black;
+    margin: 0px auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: start;
+    padding: 10px;
+}
+
+.cell {
+    width: 100px;
+    height: 100px;
+    border: 1px solid white;
+    background: green;
+} 
+
+#  it always apply with the id name ,
+and * is always used to select all the html tag  */
+/* * {
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.navbar div {
+    flex: 1 1 300px;
+    background-color: lightblue;
+    padding: 20px;
+    text-align: center;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+} */
+/* * {
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background: #1F415C;
+}
+
+.navbar {
+    width: 100%;
+    background: #1F415C;
+    height: 100px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px 90px;
+    border: 1px solid white;
+    position: fixed;
+    top: 0px;
+}
+
+.logo h3 {
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.nav_items {
+    width: 45%;
+    display: flex;
+    justify-content: space-between;
+    color: white;
+}
+
+.nav_items a {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+.auth {
+    width: 200px;
+      display: flex;
+    justify-content: space-between;
+}
+
+.auth button {
+    padding: 10px 10px;
+    background-color: transparent;
+    border: none;
+    color: white;
+    font-size: 18px;
+}
+
+.auth .signup {
+    border: 1px solid white;
+    border-radius: 8px;
+}
+
+.hero_banner {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+}
+
+.hero_banner .hero_content {
+    width: 50%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    flex-direction: column;
+    padding: 50px 90px;
+    color: white;
+    gap: 30px;
+}
+
+.hero_content h1 {
+    font-size: 48px;
+}
+
+.hero_content p {
+    font-size: 20px;
+}
+
+.hero_content .cta {
+    width: 300px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.cta button {
+    padding: 10px 30px;
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+}
+
+.cta .btn_bg {
+    background: aqua;
+    border: none;
+}
+
+.hero_banner .hero_bannerimg {
+    width: 50%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about_section {
+    width: 100%;
+    height: 100vh;
+    padding: 40px 90px;
+    background: aqua;
+    color: white;
+    font-size: 30px;
+}
+
+.about_section h2 {
+    text-align: center;
+    margin: 20px 0px;
+}
+
+.scrollbtn {
+    padding: 10px;
+    background: grey;
+    color: white;
+    border-radius: 100%;
+    text-decoration: none;
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+}
+
+ position :- fixed, sticky , static(default) , relative, absolute 
+ top : -infinity to +infitiy
+ , right: -infinity to +infitiy
+ , bottom : -infinity to +infitiy
+, left : -infinity to +infitiy,
+ z-index: -infinity to +infitiy
+
+
+
+.social_icon {
+    width: 50px;
+    height: 50px;
+    position: fixed;
+    right: 0px;
+    top: 300px;
+    z-index: 1;
+}
+
+.divider {
+    width: 100%;
+    height: 50px;
+    padding: 10px;
+    background: blue;
+    color: white;
+    font-size: 20px;
+    border: 1px solid blue;
+    position: sticky;
+    top: 100px;
+    bottom: 0px;
+}
+
+*/
+/* p {
+    position: static;
+}
+
+.box {
+    width: 250px;
+    height: 250px;
+    background: aqua;
+    color: blueviolet;
+    border: 1px solid black;
+    padding: 10px;
+    position: relative;
+     it create a relative area across the element(box) so that the child element can take the alignment from the  parent  
+}
+
+.btn {
+    padding: 10px;
+    background: transparent;
+    color: blue;
+    border: 1px solid black;
+}
+
+.btn2 {
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+}
+
+.btn1 {
+    position: absolute;
+    absolute is used in the relative area , we have to apply position relative in it parent then we use the absolute so it take the alignment from the parent tag
+    top: 0px;
+    right: 0px;
+}
+
+.btn3 {
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+}
+
+.btn4 {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+} */
+
+* {
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background: #1F415C;
+}
+
+.navbar {
+    width: 100%;
+    background: #1F415C;
+    height: 100px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px 90px;
+    position: fixed;
+    top: 0px;
+}
+
+.logo h3 {
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.nav_items {
+    width: 45%;
+    display: flex;
+    justify-content: space-between;
+    color: white;
+}
+
+.nav_items a {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+.auth {
+    width: 200px;
+    /* border: 1px solid white; */
+    display: flex;
+    justify-content: space-between;
+}
+
+.auth button {
+    padding: 10px 10px;
+    background-color: transparent;
+    border: none;
+    color: white;
+    font-size: 18px;
+}
+
+.auth .signup {
+    border: 1px solid white;
+    border-radius: 8px;
+}
+
+.hero_banner {
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+}
+
+.menu {
+    display: none;
+}
+
+.hero_banner .hero_content {
+    width: 50%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    flex-direction: column;
+    padding: 50px 90px;
+    color: white;
+    gap: 30px;
+}
+
+.hero_content h1 {
+    font-size: 48px;
+}
+
+.hero_content p {
+    font-size: 20px;
+}
+
+.hero_content .cta {
+    width: 300px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.cta button {
+    padding: 10px 30px;
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+}
+
+.cta .btn_bg {
+    background: aqua;
+    border: none;
+}
+
+.hero_banner .hero_bannerimg {
+    width: 50%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero_bannerimg img {
+    animation-name: popup;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+}
+
+@keyframes popup {
+    from {
+        scale: 1;
+    }
+
+    to {
+        scale: 1.1;
+    }
+}
+
+
+
+.about_section {
+    width: 100%;
+    height: 100vh;
+    padding: 40px 90px;
+    background: aqua;
+    color: white;
+    font-size: 30px;
+}
+
+.about_section h2 {
+    text-align: center;
+    margin: 20px 0px;
+}
+
+/* media query */
+@media only screen and (min-width:1024px) and (max-width:1200px) {
+    .hero_content h1 {
+        font-size: 36px;
+    }
+}
+
+@media only screen and (min-width:768px) and (max-width:1024px) {
+    .navbar {
+        padding: 0px 50px;
+    }
+
+    .nav_items {
+        width: 50%;
+    }
+
+    .nav_items a {
+        font-size: 16px;
+    }
+
+    .auth {
+        width: fit-content;
+    }
+
+    .auth button {
+        font-size: 16px;
+    }
+
+    .logo h3 {
+        font-size: 20px;
+    }
+
+    .hero_banner .hero_content {
+        padding: 50px 50px;
+    }
+
+    .about_section {
+        padding: 40px 50px;
+        font-size: 24px;
+    }
+}
+
+@media only screen and (min-width:570px) and (max-width:768px) {
+    .navbar {
+        padding: 0px 10px;
+    }
+
+    .nav_items {
+        width: 55%;
+    }
+
+    .nav_items a {
+        font-size: 16px;
+    }
+
+    .auth {
+        width: fit-content;
+    }
+
+    .auth button {
+        padding: 5px;
+        font-size: 16px;
+    }
+
+    .logo h3 {
+        font-size: 16px;
+    }
+
+    .hero_banner .hero_content {
+        padding: 20px 10px;
+    }
+
+    .hero_content h1 {
+        font-size: 32px;
+    }
+
+    .hero_content p {
+        font-size: 16px;
+    }
+
+    .hero_content .cta {
+        width: fit-content;
+        gap: 10px;
+    }
+
+    .about_section {
+        padding: 30px 10px;
+        font-size: 24px;
+    }
+
+    .hero_banner .hero_bannerimg {
+        width: 50%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .hero_banner .hero_bannerimg img {
+        width: 80%;
+        height: auto;
+    }
+}
+
+@media only screen and (max-width:570px) {
+    .navbar {
+        padding: 0px 20px;
+    }
+
+    .nav_items,
+    .auth {
+        display: none;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .logo h3 {
+        font-size: 20px;
+    }
+
+    .hero_banner {
+        width: 100%;
+        min-height: fit-content;
+        flex-wrap: wrap;
+    }
+
+    .hero_banner .hero_content {
+        min-width: fit-content;
+        padding: 20px 20px;
+    }
+
+    .hero_banner .hero_bannerimg {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .hero_banner .hero_bannerimg img {
+        width: 80%;
+        height: auto;
+    }
+
+    .hero_content h1 {
+        font-size: 32px;
+    }
+
+    .hero_content p {
+        font-size: 16px;
+    }
+
+    .hero_content .cta {
+        width: fit-content;
+        gap: 10px;
+    }
+
+    .about_section {
+        padding: 30px 20px;
+        font-size: 24px;
+    }
+
+}
